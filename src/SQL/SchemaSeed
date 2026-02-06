@@ -1,0 +1,45 @@
+create table users(
+user_id INT auto_increment primary key,
+user_name varchar(50)
+email varchar(50)
+);
+
+create table movies(
+movie_id INT auto_increment primary key,
+movie_name varchar(50),
+movie_genre varchar(50),
+movie_rating INT
+);
+
+create table favorites(
+favorite_id INT auto_increment primary key,
+movie_id INT,
+user_id INT,
+foreign key(movie_id) references movies(movie_id),
+foreign key(user_id)references users(user_id)
+);
+
+insert into movies(movie_name, movie_genre, movie_rating) values
+('Avatar', 'Action', 8),
+('Hoppe Trolds adventure', 'Fantasy', 10 ),
+('A Minecraft Movie', 'Adventure', 7),
+('The Dark Knight', 'Crime', 9 ),
+('Forrest Gump', 'Romance', 9),
+('Inside Out', 'Children', 8),
+('The Sound Of Music', 'Musical', 8),
+('The Queens Corgi', 'Children', 6),
+('Daddy Day Camp', 'Comedy', 4),
+('2012', 'Sci-fi', 7);
+
+
+insert into users(user_name, email) values
+('Lars Larsen', 'lars@jysk.dk'),
+('Jytte Jupiter', 'jytte_piien@hotmail.com'),
+('Bo Bendiksen', 'bendiks@gmail.com'),
+('Hanne Mortensen', 'futte123456789@gmail.com'),
+('Pete Rainer', 'p.rainer89@mail.com')
+
+insert into favorites (movie_id, user_id) values
+(2, 3), (7, 3),
+(5,1)
+;
